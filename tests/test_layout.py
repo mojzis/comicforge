@@ -152,6 +152,24 @@ def test_line_tail_draws_a_halo_under_the_body():
     assert 'stroke="#21304a"' in rest and "stroke-linecap" in rest
 
 
+def test_line_tail_without_halo_is_a_bare_ink_line():
+    svg = bubble(
+        "hi", 100, 100, tail=(100, 300), style={"tail": "line", "tail_halo": False}
+    )
+    under, rest = svg.split("<rect", 1)
+    assert "<path" not in under
+    assert 'stroke="#21304a"' in rest and "stroke-linecap" in rest
+
+
+def test_line_tail_takes_its_own_colour():
+    svg = bubble(
+        "hi", 100, 100, tail=(100, 300), style={"tail": "line", "tail_stroke": "#000"}
+    )
+    rect, line = svg.split("<rect", 1)[1].split("<path", 1)
+    assert 'stroke="#21304a"' in rect
+    assert 'stroke="#000"' in line
+
+
 def test_thought_line_tail_is_a_trail_of_dots():
     svg = bubble(
         "hmm", 100, 100, tail=(100, 300), kind="thought", style={"tail": "line"}

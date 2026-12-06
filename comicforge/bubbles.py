@@ -45,6 +45,8 @@ DEFAULT_STYLE = {
     "em": 1.0,  # width scale for the text measure: <1 for a narrower font
     "tail": "wedge",  # wedge | curve | line | none, see `TAIL_SHAPES`
     "tail_gap": 12,  # `line` only: px left between the line's end and its target
+    "tail_halo": True,  # `line` only: a paper-coloured halo under the ink line
+    "tail_stroke": None,  # `line` only: the line's colour; None = `stroke`
     "tail_from": None,  # where the tail leaves the bubble, see `tail_from`
     "tail_bend": None,  # curve / line: -1..1, 0 straight; None = the layout picks
     "glue_singles": True,  # never end a line with a one-letter word, see `chunks`
@@ -426,7 +428,9 @@ def _line_tail(geom: Tail, kind, st) -> tuple[str, str]:
     """(under, over) of a ``line`` tail: a thin ink line from the bubble to just
     short of the speaker, over a wider paper-coloured halo that keeps it legible
     on busy art — the halo goes under the bubble so it never eats the outline.
-    A thought's line is a trail of small bubbles instead."""
+    ``tail_halo: false`` drops the halo for a bare ink line; ``tail_stroke``
+    colours the line apart from the outline. A thought's line is a trail of
+    small bubbles instead."""
     (ex, ey), (tipx, tipy) = geom.start, geom.tip
     sw = st["stroke_width"] * 0.8
     if kind == "thought":
@@ -445,8 +449,13 @@ def _line_tail(geom: Tail, kind, st) -> tuple[str, str]:
         f'd="M{ex:.1f} {ey:.1f} Q{cx:.1f} {cy:.1f} {tipx:.1f} {tipy:.1f}" '
         'fill="none" stroke-linecap="round"'
     )
-    halo = f'<path {common} stroke="{st["fill"]}" stroke-width="{sw * 2.2:.2f}"/>'
-    line = f'<path {common} stroke="{st["stroke"]}" stroke-width="{sw:.2f}"/>'
+    halo = (
+        f'<path {common} stroke="{st["fill"]}" stroke-width="{sw * 2.2:.2f}"/>'
+        if st.get("tail_halo", True)
+        else ""
+    )
+    ink = st.get("tail_stroke") or st["stroke"]
+    line = f'<path {common} stroke="{ink}" stroke-width="{sw:.2f}"/>'
     return halo, line
 
 
