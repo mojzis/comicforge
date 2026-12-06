@@ -238,7 +238,8 @@ straight.
 
 `tail_gap` (default `12` px) is how far short of the target a line stops;
 `tail_halo: false` drops the paper-coloured halo for a bare ink line, and
-`tail_stroke` gives the line its own colour (default: the outline's `stroke`).
+`tail_stroke` gives the line its own colour (default: the outline's `stroke`)
+and `tail_width` its own width (default: 0.8 × `stroke_width`).
 
 ## Layout warnings
 
@@ -310,6 +311,7 @@ page. Per-bubble keys still win.
 | `tail_gap` | `12` | Px a `line` tail stops short of its target |
 | `tail_halo` | `true` | A `line` tail's paper-coloured halo; `false` for a bare ink line |
 | `tail_stroke` | `null` | A `line` tail's colour; `null` = `stroke` |
+| `tail_width` | `null` | A `line` tail's width; `null` = 0.8 × `stroke_width` |
 | `tail_from` | auto | Where tails leave: edge, position, or `{edge, pos}` |
 
 `uppercase: true` is classic comic lettering, and it costs nothing — the
