@@ -47,6 +47,7 @@ DEFAULT_STYLE = {
     "tail_gap": 12,  # `line` only: px left between the line's end and its target
     "tail_halo": True,  # `line` only: a paper-coloured halo under the ink line
     "tail_stroke": None,  # `line` only: the line's colour; None = `stroke`
+    "tail_width": None,  # `line` only: the line's width; None = 0.8 * `stroke_width`
     "tail_from": None,  # where the tail leaves the bubble, see `tail_from`
     "tail_bend": None,  # curve / line: -1..1, 0 straight; None = the layout picks
     "glue_singles": True,  # never end a line with a one-letter word, see `chunks`
@@ -429,10 +430,11 @@ def _line_tail(geom: Tail, kind, st) -> tuple[str, str]:
     short of the speaker, over a wider paper-coloured halo that keeps it legible
     on busy art — the halo goes under the bubble so it never eats the outline.
     ``tail_halo: false`` drops the halo for a bare ink line; ``tail_stroke``
-    colours the line apart from the outline. A thought's line is a trail of
+    colours the line apart from the outline, ``tail_width`` sets its width.
+    A thought's line is a trail of
     small bubbles instead."""
     (ex, ey), (tipx, tipy) = geom.start, geom.tip
-    sw = st["stroke_width"] * 0.8
+    sw = st.get("tail_width") or st["stroke_width"] * 0.8
     if kind == "thought":
         length = math.hypot(tipx - ex, tipy - ey)
         n = max(1, int(length // (sw * 4)))

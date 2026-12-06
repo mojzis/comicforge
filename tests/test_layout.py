@@ -170,6 +170,14 @@ def test_line_tail_takes_its_own_colour():
     assert 'stroke="#000"' in line
 
 
+def test_line_tail_takes_its_own_width():
+    svg = bubble(
+        "hi", 100, 100, tail=(100, 300), style={"tail": "line", "tail_width": 0.5}
+    )
+    line = svg.split("<rect", 1)[1].split("<path", 1)[1]
+    assert 'stroke-width="0.50"' in line
+
+
 def test_thought_line_tail_is_a_trail_of_dots():
     svg = bubble(
         "hmm", 100, 100, tail=(100, 300), kind="thought", style={"tail": "line"}
