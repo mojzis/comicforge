@@ -236,7 +236,9 @@ nearest other bubble in the panel — or from the panel centre, when the bubble 
 alone — so neighbouring tails part instead of crossing. A `wedge` is always
 straight.
 
-`tail_gap` (default `12` px) is how far short of the target a line stops.
+`tail_gap` (default `12` px) is how far short of the target a line stops;
+`tail_halo: false` drops the paper-coloured halo for a bare ink line, and
+`tail_stroke` gives the line its own colour (default: the outline's `stroke`).
 
 ## Layout warnings
 
@@ -306,6 +308,8 @@ page. Per-bubble keys still win.
 | `tail` | `wedge` | `wedge`, `curve`, `line` or `none` |
 | `tail_bend` | auto | Bow of a `curve` / `line` tail, `-1..1` |
 | `tail_gap` | `12` | Px a `line` tail stops short of its target |
+| `tail_halo` | `true` | A `line` tail's paper-coloured halo; `false` for a bare ink line |
+| `tail_stroke` | `null` | A `line` tail's colour; `null` = `stroke` |
 | `tail_from` | auto | Where tails leave: edge, position, or `{edge, pos}` |
 
 `uppercase: true` is classic comic lettering, and it costs nothing — the
